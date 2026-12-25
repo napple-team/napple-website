@@ -56,7 +56,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
   box-shadow: 0 3px 15px #1024470c;
 }
 .project img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
-.project div { padding: 1.35rem; }
+.project > div { padding: 1.35rem; }
 .project p { margin: 0; font-size: .94rem; }
 .project:hover { text-decoration: none; }
 .project:is(:hover,:focus-visible) h3 { color: #125eaa; text-decoration: underline; }

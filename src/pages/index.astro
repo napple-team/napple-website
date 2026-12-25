@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import Page from "../layouts/Page.astro";
 import ArticleList from "../components/ArticleList.astro";
+import ProductMeta from "../components/ProductMeta.astro";
 import Accounts from "../components/Accounts.astro";
 import { products } from "../products";
 
@@ -34,7 +35,7 @@ const members = [
           <a class="project" href={product.href}>
             <Image src={product.image} alt="" widths={[360, 720, 1080]} sizes="(min-width: 1000px) 360px, (min-width: 680px) 46vw, 92vw" loading="lazy" />
             <div>
-              <span class="meta">{product.year}　/　{product.tags.join(" · ")}</span>
+              <ProductMeta year={product.year} tags={product.tags} />
               <h3>{product.title}</h3>
               <p>{product.summary}</p>
             </div>

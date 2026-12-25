@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from "astro:assets";
 import Page from "../../layouts/Page.astro";
+import ProductMeta from "../../components/ProductMeta.astro";
 import { products } from "../../products";
 
 export function getStaticPaths() {
@@ -11,7 +12,7 @@ const preview = await getImage({ src: product.image, format: "jpeg", width: 1200
 ---
 <Page title={product.title} description={product.summary} image={preview.src}>
   <article class="reading">
-    <p class="meta">{product.year}　/　{product.tags.join(" · ")}</p>
+    <ProductMeta year={product.year} tags={product.tags} />
     <h1>{product.title}</h1>
     <p>{product.summary}</p>
     <Image src={product.image} alt={product.title + " の当時の掲載画像"} loading="eager" />

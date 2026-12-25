@@ -1,0 +1,23 @@
+---
+interface Props {
+  year: number | string;
+  tags: string[];
+}
+
+const { year, tags } = Astro.props;
+---
+<div class="meta">
+  {typeof year === "number" ? <time>{year}</time> : <span>{year}</span>}
+  {tags.length > 0 && (
+    <ul>
+      {tags.map(tag => <li>{tag}</li>)}
+    </ul>
+  )}
+</div>
+
+<style>
+  .meta { display: flex; align-items: baseline; }
+  ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+  li:first-child::before { content: "/" / ""; margin-inline: 1em; }
+  li + li::before { content: "·" / ""; margin-inline: .3em; }
+</style>

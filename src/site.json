@@ -4,70 +4,109 @@
   "twitter": "@NappleTeam",
   "url": "https://napple.team/",
   "thumbImagePath": "assets/img/ogp.png",
-
   "products": [
     {
+      "slug": "youwatanabe",
       "title": "youwatana.be",
       "url": "https://youwatana.be/",
-      "imgPath": "/assets/img/products/youwatanabe.png",
-      "tags": ["Website"],
-      "year": 2017
+      "tags": [
+        "Website"
+      ],
+      "year": 2017,
+      "summary": "ドメイン芸",
+      "detail": "ccTLD まで含めて某アニメのキャラクター名を表現した愛に満ちたウェブサイトです。"
     },
     {
+      "slug": "kosen-website-crawler",
       "title": "kosen-website-crawler",
       "url": "https://github.com/windyakin/kosen-website-crawler",
-      "imgPath": "/assets/img/products/kosen-website-crawler.png",
-      "tags": ["Software"],
-      "year": 2017
+      "tags": [
+        "Software"
+      ],
+      "year": 2017,
+      "summary": "全国の高専のウェブサイトを画像で記録",
+      "detail": "学校ごとに異なるトップページを巡回し、スクリーンショットを撮影します。各校のウェブサイトのトップページを定点観察しています。"
     },
     {
+      "slug": "otonokizaka",
       "title": "音ノ木坂学院 パロディWebサイト",
-      "url": "http://otonokizaka.school/",
-      "imgPath": "/assets/img/products/otonokizaka.png",
-      "tags": ["Design"],
-      "year": 2016
+      "url": "https://otonokizaka.school/",
+      "tags": [
+        "Design"
+      ],
+      "year": 2016,
+      "summary": "フィクションの学校の実在性",
+      "detail": "Bootstrap テーマ「Honoka」のエイプリルフール企画として立案しました。アニメに登場する架空の学校をあたかも存在するかのように再現しています。"
     },
     {
+      "slug": "sugoi",
       "title": "この高専がすごい！",
-      "url": "http://sugoi.windyakin.net/",
-      "imgPath": "/assets/img/products/sugoi.png",
-      "tags": ["Design", "Research"],
-      "year": 2015
+      "url": "https://sugoi.windyakin.net/",
+      "tags": [
+        "Design",
+        "Research"
+      ],
+      "year": 2015,
+      "summary": "全国の高専サイトを見比べた、2015年のウェブサイト大賞",
+      "detail": "当時の全国の高専サイトを勝手に比較し、勝手に大賞を決めるという企画です。大きな反響を呼び、この後の高専サイトのリニューアルに影響を及ぼしました。"
     },
     {
-      "title": "PROCON O.S.T. Project",
+      "slug": "procon-ost",
+      "title": "Program Your Beats",
       "url": "http://ost.procon-online.net/",
-      "imgPath": "/assets/img/products/procon-ost.png",
-      "tags": ["Produce", "Design"],
-      "year": 2015
+      "tags": [
+        "Produce",
+        "Design"
+      ],
+      "year": 2015,
+      "summary": "高専プロコンのオリジナル・サウンドトラック「Program Your Beats」の制作",
+      "detail": "PROCON O.S.T. Project 第1弾。2010年から2014年までの高専プロコン競技部門で使われた音楽を収めたサウンドトラックCDの企画・デザインを担当しました。"
     },
     {
+      "slug": "proconist",
       "title": "Proconist.net",
-      "url": "https://proconist.net/",
-      "imgPath": "/assets/img/products/proconist.png",
-      "tags": ["Design"],
-      "year": 2015
+      "url": null,
+      "tags": [
+        "Design"
+      ],
+      "year": 2015,
+      "summary": "高専プロコンの出場作品と発表資料をたどるサイト",
+      "detail": "大会が終わったあとも作品について学べるように、発表スライドやソースコードを紹介しています。このサイトのデザインやコーディングの一部を担当しました。"
     },
     {
+      "slug": "procon-online",
       "title": "PROCON@Online",
-      "url": "http://procon-online.net/",
-      "imgPath": "/assets/img/products/procon-online.png",
-      "tags": ["Design"],
-      "year": 2014
+      "url": "https://procon-online.net/",
+      "tags": [
+        "Design"
+      ],
+      "year": 2014,
+      "summary": "高専プロコンの競技にもう一度挑戦できるウェブサービス",
+      "detail": "過去の競技部門の競技システムを提供するウェブサイトです。"
     },
     {
+      "slug": "sysken-radio",
       "title": "しすけんらじお",
-      "url": "http://www.nicovideo.jp/mylist/36922986",
-      "imgPath": "/assets/img/products/sysken-radio.jpg",
-      "tags": ["Director", "Edit"],
-      "year": 2013
+      "url": "https://www.nicovideo.jp/mylist/36922986",
+      "tags": [
+        "Director",
+        "Edit"
+      ],
+      "year": 2013,
+      "summary": "津山高専システム研究部のラジオ番組",
+      "detail": "番組のディレクションと編集を担当しました。当時はまだ Podcast が普及する前でしたが、反響を呼びました。"
     },
     {
-      "title": "Sudio NAPPLE",
-      "url": "https://studio.napple.team/",
-      "imgPath": "/assets/img/products/studio.png",
-      "tags": ["Spin-off", "Movie"],
-      "year": "Spin-off Project"
+      "slug": "studio",
+      "title": "Studio NAPPLE",
+      "url": null,
+      "tags": [
+        "Spin-off",
+        "Movie"
+      ],
+      "year": "Spin-off Project",
+      "summary": "Napple の名を共有する、学生時代の映像制作チーム",
+      "detail": "アニメーションや学校紹介の映像を制作しました。じゅりあんが参加していたこのチームから、Napple Team に名前とロゴが受け継がれました。"
     }
   ]
 }

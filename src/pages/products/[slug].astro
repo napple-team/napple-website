@@ -1,0 +1,22 @@
+---
+import { Image, getImage } from "astro:assets";
+import Page from "../../layouts/Page.astro";
+import { products } from "../../products";
+
+export function getStaticPaths() {
+  return products.map(product => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+const preview = await getImage({ src: product.image, format: "jpeg", width: 1200 });
+---
+<Page title={product.title} description={product.summary} image={preview.src}>
+  <article class="reading">
+    <p class="meta">{product.year}　/　{product.tags.join(" · ")}</p>
+    <h1>{product.title}</h1>
+    <p>{product.summary}</p>
+    <Image src={product.image} alt={product.title + " の当時の掲載画像"} loading="eager" />
+    <p>{product.detail}</p>
+    {product.url ? <a href={product.url}>作品の公開先へ{product.url.startsWith("http:") && "（HTTP）"} ↗</a> : <p class="meta">当時の記録のみを掲載しています。</p>}
+    <nav><a href="/#products">← 作品一覧</a></nav>
+  </article>
+</Page>

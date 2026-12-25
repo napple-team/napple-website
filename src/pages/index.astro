@@ -2,6 +2,7 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/site.css";
 import Accounts from "../components/Accounts.astro";
+import { products } from "../products";
 import site from "../site.json";
 
 const image = new URL(site.thumbImagePath, site.url).href;
@@ -116,11 +117,11 @@ const members = [
       </div>
       <div class="container-fluid">
         <ul class="row products-items">
-          {site.products.map((product) => (
+          {products.map((product) => (
             <li class="col-lg-4">
               <div class="products-item ratio ratio-16x9 overflow-hidden">
-                <a href={product.url}>
-                  <img class="img-fluid" src={product.imgPath} alt="" />
+                <a href={product.href}>
+                  <img class="img-fluid" src={product.image.src} alt="" />
                   <div class="products-item-title">
                     <h3>{product.title}</h3>
                     <div class="year">{product.year}</div>

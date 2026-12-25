@@ -27,7 +27,13 @@ npm run build
 npm run preview
 ```
 
-公開用の `docs/` はビルド時に再生成されます。画像や CNAME の変更は `public/` に反映してください。
+ビルド結果は `dist/` に出力されます。生成ファイルは Git の管理対象外です。
+
+## GitHub Pages
+
+`master` へのプッシュで [公開ワークフロー](.github/workflows/pages.yml) が実行されます。GitHub Actions でビルドした `dist/` を Pages 用のアーティファクトとしてアップロードし、GitHub Pages にデプロイします。
+
+公開元はリポジトリの Settings → Pages → Build and deployment → Source で `GitHub Actions` を選択します。独自ドメインは同じ画面の Custom domain で `napple.team` に設定します。
 
 ## Docker
 

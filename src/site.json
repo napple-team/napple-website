@@ -6,6 +6,15 @@
   "thumbImagePath": "assets/img/ogp.png",
   "products": [
     {
+      "slug": "procon-ost-2021",
+      "title": "Virtual Your Beats",
+      "url": "https://ost2021.procon-online.net/",
+      "tags": ["Design"],
+      "year": 2021,
+      "summary": "高専プロコンのオリジナル・サウンドトラック 第2弾「Virtual Your Beats」の制作",
+      "detail": "PROCON O.S.T. Project 第2弾。2015年から2019年までの高専プロコン競技部門で使われた音楽を収めたサウンドトラックCDの企画・デザインを担当しました。"
+    },
+    {
       "slug": "youwatanabe",
       "title": "youwatana.be",
       "url": "https://youwatana.be/",

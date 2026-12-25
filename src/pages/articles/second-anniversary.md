@@ -3,7 +3,6 @@ layout: ../../layouts/Articles.astro
 title: 今日で Napple Team は2周年を迎えます
 date: "2019-12-21"
 author: windyakin (Takuto Kanzaki)
-original: https://medium.com/p/1c92ac987f7e
 ---
 
 ![](/assets/img/articles/anniversary.png)

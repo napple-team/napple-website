@@ -21,9 +21,8 @@ const title = frontmatter?.title ?? "Articles";
         <article>
           <p class="text-secondary mb-4"><time datetime={frontmatter.date}>{frontmatter.date}</time> · {frontmatter.author}</p>
           <slot />
-          <nav class="d-flex justify-content-between border-top pt-4 mt-5">
+          <nav class="border-top pt-4 mt-5">
             <a href="/articles/">← 記事一覧</a>
-            <a href={frontmatter.original}>Medium で原文を読む</a>
           </nav>
         </article>
       ) : <slot />}

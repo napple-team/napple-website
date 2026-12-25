@@ -3,7 +3,6 @@ layout: ../../layouts/Articles.astro
 title: Napple Team 立ち上げに寄せて
 date: "2017-12-21"
 author: windyakin (Takuto Kanzaki)
-original: https://medium.com/p/10e7ce5e2fb6
 ---
 
 ![](/assets/img/articles/startup.png)

@@ -1,227 +1,73 @@
 ---
-import "bootstrap/dist/css/bootstrap.min.css";
-import "../styles/site.css";
+import { Image } from "astro:assets";
+import Page from "../layouts/Page.astro";
+import ArticleList from "../components/ArticleList.astro";
 import Accounts from "../components/Accounts.astro";
 import { products } from "../products";
-import site from "../site.json";
 
-const image = new URL(site.thumbImagePath, site.url).href;
 const members = [
   { name: "じゅりあん", id: "windyakin", twitter: "MITLicense" },
   { name: "らりょす", id: "raryosu" },
   { name: "醤油差し", id: "syouyusashi" },
 ];
 ---
-
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.title}</title>
-    <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:url" content={site.url} />
-    <meta property="og:image" content={image} />
-    <meta property="og:description" content={site.description} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={site.title} />
-    <meta name="twitter:creator" content={site.twitter} />
-    <meta name="twitter:site" content={site.url} />
-    <meta name="twitter:image" content={image} />
-    <meta name="twitter:description" content={site.description} />
-
-    <link
-      rel="stylesheet"
-      href="https://use.fontawesome.com/releases/v5.0.1/css/all.css"
-    />
-
-    <script
-      is:inline
-      src="https://www.googletagmanager.com/gtag/js?id=UA-111498284-1"
-      async="async"
-    ></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "UA-111498284-1");
-    </script>
-  </head>
-  <body>
-    <section class="section section-white section-eyecatch">
-      <canvas id="background" width="1280" height="720"></canvas>
-      <div class="section-eyecatch-title">
-        <h1 class="text-center">
-          <img
-            class="logo"
-            src="/assets/img/napple-logo-full.png"
-            alt="Napple Team"
-          />
-        </h1>
-      </div>
-    </section>
-    <section class="section section-white section-about">
-      <img
-        class="napple-logo-bg"
-        src="/assets/img/napple-logo-icon.png"
-        alt="napple"
-      />
-      <div class="container">
-        <div class="row">
-          <div class="col-12 heading">
-            <h2>About "Napple Team"</h2>
-            <p>私たちについて</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-12 text-center">
-            <h3>
-              企業には、できないことをやろう。そこにあるのは「楽しい」だから。
-            </h3>
-            <p>
-              Napple Team
-              はさまざまな能力を持った個人が集まった創作サークルです。
-            </p>
-            <p>
-              私たちは企業組織ではありません。そのため企業のような資金力はありません。
-              <br />
-              しかしそれと同時に、行動に対して企業のような採算性を求めません。
-              <br />
-              私たちは利益ではなく「楽しい」を追求します。
-            </p>
-            <p>
-              みなさんと私たちが一緒に「楽しい」と思えるものを、Napple
-              Teamは発信し続けます。
-            </p>
-            <div class="more">
-              <h4>Learn more about us</h4>
-              <Accounts />
+<Page>
+  <section class="hero">
+    <canvas id="background" width="1280" height="720" aria-hidden="true"></canvas>
+    <h1><img src="/assets/img/napple-logo-full.png" alt="Napple Team" /></h1>
+    <a class="down" href="#about" aria-label="私たちについてへ">↓</a>
+  </section>
+  <section id="about">
+    <h2>About</h2>
+    <p class="slogan">企業には、できないことをやろう。<br />そこにあるのは「楽しい」だから。</p>
+    <p>Napple Team は、さまざまな得意分野を持つ個人が集まった創作サークルです。</p>
+    <p>企業のような資金力はありません。そのぶん、採算を気にせず、<br class="d-none d-md-block" />自分たちが「楽しい」と思えることに挑戦できます。</p>
+    <p>私たちも、みなさんも、一緒に楽しめるものを作っていきます。</p>
+    <a href="/articles/startup/">立ち上げのきっかけを読む →</a>
+  </section>
+  <section id="products">
+    <h2>Products</h2>
+    <p>メンバーがこれまでにつくってきたもの</p>
+    <ul class="grid">
+      {products.map(product => (
+        <li>
+          <a class="project" href={product.href}>
+            <Image src={product.image} alt="" widths={[360, 720, 1080]} sizes="(min-width: 1000px) 360px, (min-width: 680px) 46vw, 92vw" loading="lazy" />
+            <div>
+              <span class="meta">{product.year}　/　{product.tags.join(" · ")}</span>
+              <h3>{product.title}</h3>
+              <p>{product.summary}</p>
             </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="reading" id="articles">
+    <h2>Articles</h2>
+    <p>私たちの活動記録</p>
+    <ArticleList />
+    <a href="/articles/">すべての記事を見る →</a>
+  </section>
+  <section id="members">
+    <h2>Members</h2>
+    <ul class="grid">
+      {members.map(({ name, id, twitter }) => (
+        <li>
+          <img class={id} src={`/assets/img/icon/${id}.jpg`} width="136" height="136" loading="lazy" alt="" />
+          <h3>{name}</h3>
+          <span class="meta">@{id}</span>
+          <div class="links">
+            <a href={`https://x.com/${twitter ?? id}`} aria-label={name + " の X"}>X</a>
+            <a href={`https://github.com/${id}`} aria-label={name + " の GitHub"}>GitHub</a>
           </div>
-        </div>
-      </div>
-    </section>
-    <section class="section section-default section-products">
-      <div class="container">
-        <div class="row">
-          <div class="col-12 heading">
-            <h2>Products</h2>
-            <p>Napple Team がつくってきたもの</p>
-          </div>
-        </div>
-      </div>
-      <div class="container-fluid">
-        <ul class="row products-items">
-          {products.map((product) => (
-            <li class="col-lg-4">
-              <div class="products-item ratio ratio-16x9 overflow-hidden">
-                <a href={product.href}>
-                  <img class="img-fluid" src={product.image.src} alt="" />
-                  <div class="products-item-title">
-                    <h3>{product.title}</h3>
-                    <div class="year">{product.year}</div>
-                    <ul class="tags">
-                      {product.tags.map((tag) => (
-                        <li>
-                          <span class="badge">{tag}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
-            <p class="section-products-continue">To be continued...</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="section section-white section-member">
-      <div class="container">
-        <div class="row">
-          <div class="col-12 heading">
-            <h2>Members</h2>
-          </div>
-        </div>
-        <div class="row">
-          {members.map(({ name, id, twitter }) => (
-            <div class="col-lg-4">
-              <div class="card">
-                <div class="card-body text-center">
-                  <img
-                    class:list={[
-                      "icon",
-                      id,
-                      { "d-block mx-auto": id === "syouyusashi" },
-                    ]}
-                    src={`/assets/img/icon/${id}.jpg`}
-                    alt={id}
-                  />
-                  <div class="name">
-                    <h3>{name}</h3>
-                    <div class="name-sub">{id}</div>
-                  </div>
-                  <div class="social-link">
-                    <ul>
-                      <li class="social-link-twitter">
-                        <a
-                          href={`https://twitter.com/${twitter ?? id}`}
-                          aria-label={name + " Twitter"}
-                        >
-                          <i class="fab fa-twitter"></i>
-                        </a>
-                      </li>
-                      <li class="social-link-github">
-                        <a
-                          href={`https://github.com/${id}`}
-                          aria-label={name + " GitHub"}
-                        >
-                          <i class="fab fa-github"></i>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-    <section class="section section-default section-account">
-      <div class="container">
-        <div class="row">
-          <div class="col-12 heading">
-            <h2>Contacts</h2>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-12">
-            <Accounts large />
-          </div>
-        </div>
-      </div>
-    </section>
-    <footer>
-      <div class="container">
-        <div class="row">
-          <aside class="col-12 text-center">
-            <span>&copy; 2017 Napple Team</span>
-          </aside>
-        </div>
-      </div>
-    </footer>
-    <script src="../js/default.js"></script>
-  </body>
-</html>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section id="contacts">
+    <h2>Contacts</h2>
+    <Accounts />
+  </section>
+  <script src="../js/default.js"></script>
+</Page>

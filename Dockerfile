@@ -1,8 +1,4 @@
-FROM node:8
-
+FROM node:24
 WORKDIR /usr/src/app
-
-COPY package.json package.json
-COPY package-lock.json package-lock.json
-
-RUN npm i
+COPY package.json package-lock.json ./
+RUN npm ci

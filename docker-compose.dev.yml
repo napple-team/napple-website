@@ -4,6 +4,8 @@ services:
   builder:
     image: napple-website-builder
     build: .
+    ports:
+      - "127.0.0.1:4321:4321"
     volumes:
       - ./:/usr/src/app
       - /usr/src/app/node_modules

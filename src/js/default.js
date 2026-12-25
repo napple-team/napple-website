@@ -1,82 +1,51 @@
-(function(createjs, window, undefined) {
+const canvas = document.querySelector('#background');
+const context = canvas.getContext('2d');
+const colors = ['#EA3348', '#ED8032', '#9959A5', '#FFE734', '#8ACFCB', '#1E88E5', '#283593'];
 
-  var canvas;
-  var stage;
-  var tick;
-
-  function init() {
-    canvas = document.getElementById('background');
-    stage = new createjs.Stage(canvas);
-
-    var colors = [
-      '#EA3348',
-      '#ED8032',
-      '#9959A5',
-      '#FFE734',
-      '#8ACFCB',
-      '#1E88E5',
-      '#283593'
-    ];
-
-    for (var i = 0; i < 75; i++) {
-      var shape = new createjs.Shape();
-      var size = Math.floor(Math.random() * 5 + 5);
-      var color = colors[Math.floor(Math.random() * colors.length)];
-      var random = Math.floor(Math.random() * 4);
-      switch (random) {
-      case 0:
-        shape.graphics
-          .setStrokeStyle(2)
-          .beginStroke(color)
-          .drawCircle(0, 0, size);
-        break;
-      case 1:
-        shape.graphics
-          .beginFill(color)
-          .drawCircle(0, 0, size);
-        break;
-      case 2:
-        shape.graphics
-          .setStrokeStyle(2)
-          .beginStroke(color)
-          .drawPolyStar(0, 0, size, 3, 0, 0);
-        break;
-      case 3:
-        shape.graphics
-          .beginFill(color)
-          .drawPolyStar(0, 0, size, 3, 0, 0);
-        break;
-      }
-      shape.x = Math.random() * canvas.width;
-      shape.y = Math.random() * canvas.height;
-      shape.velX = Math.random() * 0.5 - 0.25;
-      shape.velY = Math.random() * -0.5;
-      shape.rotate = Math.random() * 3;
-      shape.snapToPixel = true;
-      shape.alpha = 0;
-      shape.cache(-15, -15, 30, 30);
-      stage.addChild(shape);
-    }
-    createjs.Ticker.timingMode = createjs.Ticker.RAF;
-    createjs.Ticker.addEventListener('tick', tick);
+const shapes = Array.from({ length: 75 }, () => {
+  const size = 5 + Math.floor(Math.random() * 5);
+  const path = new Path2D();
+  if (Math.random() < 0.5) {
+    path.arc(0, 0, size, 0, 2 * Math.PI);
+  } else {
+    const height = size * Math.sqrt(3) / 2;
+    path.moveTo(size, 0);
+    path.lineTo(-size / 2, height);
+    path.lineTo(-size / 2, -height);
+    path.closePath();
   }
+  return {
+    path,
+    filled: Math.random() < 0.5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: Math.random() * 0.5 - 0.25,
+    vy: Math.random() * -0.5,
+    angle: 0,
+    spin: Math.random() * Math.PI / 60,
+  };
+});
 
-  function tick(event) {
-    var w = canvas.width + 20;
-    var h = canvas.height + 20;
-    var l = stage.numChildren - 1;
-
-    for (var i = 1; i < l; i++) {
-      var shape = stage.getChildAt(i);
-      if (shape.alpha < 1) { shape.alpha += 0.01; }
-      shape.x = (shape.x + 10 + shape.velX + w) % w - 10;
-      shape.y = (shape.y + 10 + shape.velY + h) % h - 10;
-      shape.rotation += shape.rotate;
-    }
-
-    stage.update(event);
+context.lineWidth = 2;
+context.globalAlpha = 0;
+function draw() {
+  const width = canvas.width + 20;
+  const height = canvas.height + 20;
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  context.globalAlpha = Math.min(1, context.globalAlpha + 0.01);
+  for (const shape of shapes) {
+    shape.x = (shape.x + 10 + shape.vx + width) % width - 10;
+    shape.y = (shape.y + 10 + shape.vy + height) % height - 10;
+    shape.angle += shape.spin;
+    context.save();
+    context.translate(shape.x, shape.y);
+    context.rotate(shape.angle);
+    context.fillStyle = context.strokeStyle = shape.color;
+    if (shape.filled) context.fill(shape.path);
+    else context.stroke(shape.path);
+    context.restore();
   }
-
-  window.addEventListener('load', init);
-
-})(createjs, window, void 0);
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);

@@ -2,37 +2,38 @@
 
 [https://napple.team/](https://napple.team/)
 
-## Description
+Astro と Bootstrap 5 で構築した静的サイトです。
 
-このリポジトリは [Eli](https://github.com/windyakin/Eli) をベースに開発しています。
+## 開発
 
-## Usage
+Node.js 24 系の最新版と npm を使用します。
 
-### Development
-
-```
-make dev
-```
-
-* BrowserSync サーバーが立ち上がり、ファイル更新を検出するとビルドが走ります
-* `dev/` ディレクトリを使用します
-
-### Build
-
-```
-make build
+```sh
+npm ci
+npm run dev
 ```
 
-* アセットをビルドしたものが `dist/` ディレクトリに展開されます
+[開発サーバー](http://localhost:4321/)で変更を確認できます。
 
-### Run local nginx server
+- ページとメンバー情報　`src/pages/index.astro`
+- サイト情報と作品一覧　`src/site.json`
+- スタイル　`src/styles/site.css`
+- 公開画像　`public/assets/img/`
 
+## ビルド
+
+```sh
+npm run build
+npm run preview
 ```
-make local
-```
 
-* `make build` したものを nginx サーバー上で確認することができます
-* http://localhost:8080/
+公開用の `docs/` はビルド時に再生成されます。画像や CNAME の変更は `public/` に反映してください。
+
+## Docker
+
+- 開発サーバー　`make dev`
+- 静的ファイルの生成　`make build`
+- [ローカル nginx](http://localhost:8080/) での確認　`make local`
 
 ### For production
 

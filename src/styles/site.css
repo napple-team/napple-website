@@ -179,31 +179,8 @@ a {
   min-height: 100%;
   margin: 0;
 }
-.social {
-  padding: 10px 0;
-  background: #eee;
-}
-.social-buttons {
-  overflow: hidden;
-  margin: 0 auto !important;
-}
-.social-buttons > ul {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: outside none none;
-  justify-content: center;
-  align-items: center;
-}
-.social-buttons > ul > li {
-  height: 20px;
-  margin: 0 10px;
-  padding: 0;
-}
-.social-buttons > ul > li .fb-like > span {
-  vertical-align: 0 !important;
-}
 .section-about {
+  border-top: 1px solid #eee;
   position: relative;
   overflow: hidden;
 }

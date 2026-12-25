@@ -4,7 +4,7 @@ title: 今日で Napple Team は2周年を迎えます
 image: /assets/img/articles/anniversary.png
 description: 設立からの2年間を振り返り、Podcast 配信など3年目の目標を紹介します。
 date: "2019-12-21"
-author: windyakin (Takuto Kanzaki)
+author: windyakin
 ---
 
 ![](/assets/img/articles/anniversary.png)

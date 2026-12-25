@@ -1,0 +1,32 @@
+---
+import "bootstrap/dist/css/bootstrap.min.css";
+import "../styles/site.css";
+import site from "../site.json";
+
+const { title, description = site.description, image = site.thumbImagePath, type = "website" } = Astro.props;
+const name = title ? `${title} | ${site.title}` : site.title;
+const url = new URL(Astro.url.pathname, site.url);
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title>
+    <link rel="icon" href="/assets/img/favicon.png" />
+    <link rel="canonical" href={url} />
+    <meta name="description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={name} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image, site.url)} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={site.twitter} />
+  </head>
+  <body>
+    {title && <header class="reading"><a href="/"><img width="160" src="/assets/img/napple-logo-full.png" alt="Napple Team トップへ" /></a></header>}
+    <main><slot /></main>
+    <footer>&copy; 2017 Napple Team</footer>
+  </body>
+</html>

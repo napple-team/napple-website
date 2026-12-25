@@ -1,0 +1,18 @@
+---
+import type { MarkdownInstance } from "astro";
+
+type Post = MarkdownInstance<{ title: string; date: string }>;
+const articles = Object.values(import.meta.glob<Post>("../pages/articles/*.md", { eager: true }))
+  .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
+---
+
+  <ul class="list-unstyled">
+    {articles.map(({ url, frontmatter: { title, date } }) => (
+      <li class="border-bottom">
+        <a class="d-block py-4" href={url?.replace(/\/?$/, "/")}>
+          <time class="text-secondary" datetime={date}>{date}</time>
+          <strong class="d-block fs-5 fw-bold mt-2">{title}</strong>
+        </a>
+      </li>
+    ))}
+  </ul>

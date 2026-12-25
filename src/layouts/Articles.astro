@@ -1,21 +1,10 @@
 ---
-import "bootstrap/dist/css/bootstrap.min.css";
-import "../styles/site.css";
-
+import Page from "./Page.astro";
 const { frontmatter } = Astro.props;
 const title = frontmatter?.title ?? "Articles";
 ---
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | Napple Team</title>
-    <link rel="icon" href="/assets/img/favicon.png" />
-  </head>
-  <body class="bg-white">
-    <main class="mx-auto px-3 py-5">
-      <a href="/"><img width="160" src="/assets/img/napple-logo-full.png" alt="Napple Team" /></a>
+<Page title={title} description={frontmatter?.description ?? "Napple Team の活動記録と設立の経緯。"} image={frontmatter?.image} type={frontmatter ? "article" : "website"}>
+  <div class="reading">
       <h1 class="mt-5 fw-bold">{title}</h1>
       {frontmatter ? (
         <article>
@@ -26,12 +15,10 @@ const title = frontmatter?.title ?? "Articles";
           </nav>
         </article>
       ) : <slot />}
-    </main>
-  </body>
-</html>
+  </div>
+</Page>
 
 <style>
-  main { max-width: 46rem; }
   article { line-height: 1.95; }
   article :global(img) { width: 100%; }
   article :global(h2), article :global(h3) { margin: 2em 0 1em; font-weight: bold; }

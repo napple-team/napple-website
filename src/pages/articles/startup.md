@@ -1,6 +1,8 @@
 ---
 layout: ../../layouts/Articles.astro
 title: Napple Team 立ち上げに寄せて
+image: /assets/img/articles/startup.png
+description: 学生時代の仲間と創作サークルを立ち上げた経緯と、Napple という名前の由来。
 date: "2017-12-21"
 author: windyakin (Takuto Kanzaki)
 ---
